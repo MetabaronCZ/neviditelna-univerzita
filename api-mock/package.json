@@ -1,0 +1,38 @@
+{
+  "name": "@project/api-mock",
+  "version": "1.0.0",
+  "license": "UNLICENSED",
+  "main": "./src/index.ts",
+  "engines": {
+    "npm": ">=10",
+    "node": ">=21"
+  },
+  "scripts": {
+    "start": "ts-node ./src/index.ts",
+    "lint": "eslint .",
+    "type:check": "tsc --noEmit --skipLibCheck",
+    "prettier:check": "prettier . --check",
+    "prettier:fix": "prettier . --write"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.35.0",
+    "@types/express": "^5.0.3",
+    "@types/morgan": "^1.9.10",
+    "@types/node": "^24.4.0",
+    "eslint": "^9.35.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.43.0"
+  },
+  "dependencies": {
+    "@project/api-types": "file:../api-types",
+    "body-parser": "^2.2.0",
+    "express": "^5.1.0",
+    "morgan": "^1.10.1",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "zod": "^4.3.6"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "app": {
+    "name": "Domény"
+  },
+  "error": {
+    "fetch": "Při načítání obsahu stránky došlo k chybě!"
+  },
+  "copyright": "Copyright © {year} {author}"
+}

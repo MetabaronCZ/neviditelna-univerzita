@@ -1,0 +1,26 @@
+@use 'styles/color';
+
+$VU: 8px; // vertical unit
+
+@function toVU($count) {
+  @return $count * $VU;
+}
+
+// fonts
+$font-default: Tahoma, Verdana, sans-serif;
+
+$font-size-small: 14px;
+$font-size-base: 16px;
+$font-size-large: 20px;
+$font-size-larger: 24px;
+
+$line-height-small: toVU(3);
+$line-height-base: toVU(3);
+$line-height-large: toVU(4);
+$line-height-larger: toVU(4);
+
+// outlines
+$outline-default: 1px dashed color.$base;
+
+// dimensions
+$page-min-width: 320px;
