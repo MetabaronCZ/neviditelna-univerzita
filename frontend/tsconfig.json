@@ -16,7 +16,7 @@
     "strict": true,
     "forceConsistentCasingInFileNames": true,
     "noImplicitReturns": true,
-    "noUnusedLocals": true,
+    "noUnusedLocals": false, // to fix errors in VUE <script setup>
     "sourceMap": true,
     "baseUrl": "./src/scripts"
   },

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  const props = defineProps<{
+  defineProps<{
     readonly href: string;
     readonly external?: boolean;
   }>();
@@ -12,13 +12,14 @@
 </template>
 
 <style scoped lang="scss">
-  @use 'styles/variable' as v;
+  @use 'styles/color';
+  @use 'styles/variables' as v;
 
   .Link {
     font-family: inherit;
     font-size: inherit;
     line-height: inherit;
-    color: inherit;
+    color: color.$secondary;
     text-decoration: underline;
 
     &:hover {

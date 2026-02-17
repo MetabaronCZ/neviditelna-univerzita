@@ -1,15 +1,16 @@
 <script setup lang="ts">
-  import { TranslationComponent } from 'i18next-vue';
+  import { TranslationComponent, useTranslation } from 'i18next-vue';
   import Link from 'components/common/Link.vue';
 
+  const { t } = useTranslation();
+  const year = new Date().getFullYear();
   const author = 'https://github.com/MetabaronCZ';
   const authorUrl = 'https://github.com/MetabaronCZ';
-  const year = new Date().getFullYear();
 </script>
 
 <template>
   <footer class="Footer">
-    <TranslationComponent :translation="$t('copyright')">
+    <TranslationComponent :translation="t('copyright')">
       <template #year>{{ year }}</template>
       <template #author>
         <Link :href="authorUrl" external>{{ author }}</Link>
@@ -20,11 +21,13 @@
 
 <style scoped lang="scss">
   @use 'styles/color';
-  @use 'styles/typography';
+  @use 'styles/typography' as text;
+  @use 'styles/variables' as v;
 
   .Footer {
-    @include typography.text-small;
-    color: color.$disabled;
+    @include text.base;
+    color: color.$grey-dark;
+    padding: v.toVU(1) v.toVU(5);
     text-align: center;
   }
 </style>

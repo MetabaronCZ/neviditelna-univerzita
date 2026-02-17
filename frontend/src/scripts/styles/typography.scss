@@ -1,28 +1,28 @@
-@use 'styles/variable' as v;
+@use 'styles/variables' as v;
 @use 'styles/color';
 
 // text mixins
-@mixin text-base {
+@mixin base {
   font-family: v.$font-default;
   font-size: v.$font-size-base;
   line-height: v.$line-height-base;
   color: color.$base;
 }
 
-@mixin text-small {
-  @include text-base;
+@mixin small {
+  @include base;
   font-size: v.$font-size-small;
   line-height: v.$line-height-small;
 }
 
-@mixin text-large {
-  @include text-base;
+@mixin large {
+  @include base;
   font-size: v.$font-size-large;
   line-height: v.$line-height-large;
 }
 
-@mixin text-larger {
-  @include text-base;
+@mixin larger {
+  @include base;
   font-size: v.$font-size-larger;
   line-height: v.$line-height-larger;
 }

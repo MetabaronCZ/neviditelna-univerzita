@@ -1,0 +1,42 @@
+@use 'styles/color';
+
+$VU: 8px; // vertical unit
+
+@function toVU($count) {
+  @return $count * $VU;
+}
+
+// fonts
+
+$font-default: 'Open Sans', Arial, sans-serif;
+
+$font-size-small: 12px;
+$font-size-base: 14px;
+$font-size-large: 16px;
+$font-size-larger: 20px;
+
+$line-height-small: toVU(2);
+$line-height-base: toVU(3);
+$line-height-large: toVU(3);
+$line-height-larger: toVU(4);
+
+// borders
+$border-default: 1px solid color.$base;
+$border-grey: 1px solid color.$grey;
+
+// outlines
+$outline-default: 1px dashed color.$base;
+
+// radii
+$radius-default: 2px;
+
+// shadows
+$shadow-default: 0 4px 12px color.addAlpha(color.$base, 0.5);
+$shadow-wide: 0 0 12px color.addAlpha(color.$base, 0.65);
+
+// z-index
+$z-index-dropdown: 1000;
+
+// dimensions
+$page-min-width: 320px;
+$main-menu-width: toVU(30);

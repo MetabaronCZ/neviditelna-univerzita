@@ -1,9 +1,16 @@
-$base: #002d56;
-$secondary: #0f426e;
-$background: #f2f7fa;
+@use 'sass:color';
+
+$base: #000;
+$secondary: #2196f3;
+$background: #fafafa;
 $surface: #fff;
-$grey: #dae0e3;
+$grey: #ddd;
+$grey-dark: #666;
 $active: #0af;
 $error: #ef5350;
 $success: #00a851;
-$disabled: #98c3d9;
+$disabled: #aaa;
+
+@function addAlpha($color, $alpha) {
+  @return rgba($color, $alpha);
+}

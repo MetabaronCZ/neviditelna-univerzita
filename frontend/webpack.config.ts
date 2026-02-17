@@ -70,7 +70,16 @@ const config = (env: Args, argv: Args): Configuration => {
 
         {
           test: /\.(css|scss)$/,
-          use: ['vue-style-loader', 'css-loader', 'sass-loader'],
+          use: [
+            'vue-style-loader',
+            {
+              loader: 'css-loader',
+              options: {
+                url: false, // dont resolve CSS/SASS url("...") type resources
+              },
+            },
+            'sass-loader',
+          ],
         },
       ],
     },

@@ -2,6 +2,16 @@
   "app": {
     "name": "Domény"
   },
+  "menuMain": {
+    "toggle": "Zobrazit/skrýt menu"
+  },
+  "user": {
+    "login": "Přihlásit",
+    "logout": "Odhlásit",
+    "role": {
+      "admin": "admin"
+    }
+  },
   "error": {
     "fetch": "Při načítání obsahu stránky došlo k chybě!"
   },

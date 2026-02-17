@@ -1,36 +1,64 @@
 <script setup lang="ts">
+  import { ref } from 'vue';
   import Header from 'components/layout/Header.vue';
   import Footer from 'components/layout/Footer.vue';
+  import Content from 'components/layout/Content.vue';
+  import MainMenu from 'components/menu/MainMenu.vue';
+
+  const menuOpened = ref(true);
+
+  const toggleMenu = (): void => {
+    menuOpened.value = !menuOpened.value;
+  };
 </script>
 
 <template>
   <div class="Layout">
-    <Header />
+    <Header @menu-toggle="toggleMenu" />
 
-    <main class="Layout-content">
-      <slot />
-    </main>
+    <div class="Layout-columns">
+      <div class="Layout-columns-sidebar">
+        <MainMenu v-if="menuOpened" />
+      </div>
 
-    <Footer />
+      <div class="Layout-columns-main">
+        <Content>
+          <slot />
+        </Content>
+
+        <Footer />
+      </div>
+    </div>
   </div>
 </template>
 
 <style scoped lang="scss">
   @use 'styles/color';
-  @use 'styles/variable' as v;
+  @use 'styles/variables' as v;
 
   .Layout {
     display: flex;
     flex-direction: column;
-    gap: v.toVU(2);
     width: 100%;
     min-width: v.$page-min-width;
     min-height: 100vh;
-    padding: v.toVU(2);
     background: color.$background;
 
-    &-content {
+    &-columns {
       flex: 1;
+      display: flex;
+      flex-direction: row;
+
+      &-sidebar {
+        display: flex;
+        flex-direction: column;
+      }
+
+      &-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
     }
   }
 </style>
