@@ -5,6 +5,7 @@ import {
   faCircleUser,
   IconDefinition,
   faArrowRightFromBracket,
+  faEarthAmericas,
 } from '@fortawesome/free-solid-svg-icons';
 
 export const icos = {
@@ -12,6 +13,7 @@ export const icos = {
   spinner: faCircleNotch,
   user: faCircleUser,
   logout: faArrowRightFromBracket,
+  globe: faEarthAmericas,
 } satisfies Record<string, IconDefinition>;
 
 export const icoSizes = {
@@ -22,8 +24,8 @@ export const icoSizes = {
   largest: '2xl',
 } satisfies Record<string, FontAwesomeIconProps['size']>;
 
-type IcoId = keyof typeof icos;
-type IcoSize = keyof typeof icoSizes;
+export type IcoId = keyof typeof icos;
+export type IcoSize = keyof typeof icoSizes;
 
 export interface IcoProps {
   readonly ico: IcoId;

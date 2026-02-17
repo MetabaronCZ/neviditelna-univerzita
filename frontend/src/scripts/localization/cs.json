@@ -3,7 +3,11 @@
     "name": "Domény"
   },
   "menuMain": {
-    "toggle": "Zobrazit/skrýt menu"
+    "toggle": "Zobrazit/skrýt menu",
+    "applications": {
+      "title": "Applications",
+      "registers": "Registry"
+    }
   },
   "user": {
     "login": "Přihlásit",
