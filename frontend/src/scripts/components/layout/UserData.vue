@@ -39,7 +39,7 @@
   };
 
   // close menu on out-of-menu click
-  const onMouseUp = (e: MouseEvent) => {
+  const onMouseUp = (e: MouseEvent): void => {
     const target = e.target as Node | null;
     const container = containerElement.value?.$el;
 
@@ -75,7 +75,7 @@
         {{ user ? user.name : '-' }}
       </ButtonRaw>
 
-      <UserMenu ref="user-menu" :user="user" v-if="menuOpened" />
+      <UserMenu v-if="menuOpened" ref="user-menu" :user="user" />
     </template>
   </div>
 </template>

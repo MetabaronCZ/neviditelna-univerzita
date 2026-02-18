@@ -18,14 +18,14 @@
     }"
     align-items="center"
   >
-    <div class="DataBoxItem-ico" v-if="'undefined' !== typeof props.publish">
+    <div v-if="'undefined' !== typeof props.publish" class="DataBoxItem-ico">
       <Ico
-        :ico="'show' === props.publish ? 'eye' : 'eyeSlash'"
         v-if="'none' !== props.publish"
+        :ico="'show' === props.publish ? 'eye' : 'eyeSlash'"
       />
     </div>
 
-    <div class="DataBoxItem-title" v-if="props.label">{{ props.label }}:</div>
+    <div v-if="props.label" class="DataBoxItem-title">{{ props.label }}:</div>
 
     <div class="DataBoxItem-value">
       <slot />

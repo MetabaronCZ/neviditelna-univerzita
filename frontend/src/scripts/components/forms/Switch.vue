@@ -9,7 +9,7 @@
     readonly onChange: (isOn: boolean) => void;
   }>();
 
-  const toggle = () => {
+  const toggle = (): void => {
     if (!props.disabled) {
       props.onChange(!props.on);
     }

@@ -12,10 +12,10 @@
 </script>
 
 <template>
-  <h1 :class="headingClass" v-if="'h1' === props.tag"><slot /></h1>
-  <h2 :class="headingClass" v-if="'h2' === props.tag"><slot /></h2>
-  <h3 :class="headingClass" v-if="'h3' === props.tag"><slot /></h3>
-  <h4 :class="headingClass" v-if="'h4' === props.tag"><slot /></h4>
+  <h1 v-if="'h1' === props.tag" :class="headingClass"><slot /></h1>
+  <h2 v-if="'h2' === props.tag" :class="headingClass"><slot /></h2>
+  <h3 v-if="'h3' === props.tag" :class="headingClass"><slot /></h3>
+  <h4 v-if="'h4' === props.tag" :class="headingClass"><slot /></h4>
 </template>
 
 <style scoped lang="scss">

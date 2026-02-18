@@ -57,9 +57,9 @@
   <DataBox :label="t('domainDetail.sections.events')">
     <DataBoxGroup>
       <DataBoxItem
-        :label="t(`domainDetail.events.${item.id}`)"
         v-for="item in eventsData"
         :key="item.id"
+        :label="t(`domainDetail.events.${item.id}`)"
       >
         {{ item.data ? item.data.date : '-' }}
       </DataBoxItem>
@@ -67,13 +67,13 @@
 
     <DataBoxGroup>
       <DataBoxItem
-        :label="item.data ? t('domainDetail.events.registrar') : ''"
         v-for="item in eventsData"
         :key="item.id"
+        :label="item.data ? t('domainDetail.events.registrar') : ''"
       >
         <template v-if="!item.data">&nbsp;</template>
 
-        <Link :href="item.data.url" v-else>
+        <Link v-else :href="item.data.url">
           {{ item.data.handle }}
         </Link>
       </DataBoxItem>

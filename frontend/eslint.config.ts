@@ -1,20 +1,20 @@
-// @ts-check
 import globals from 'globals';
 import eslint from '@eslint/js';
-import tseslint from 'typescript-eslint';
 import pluginVue from 'eslint-plugin-vue';
+import {
+  defineConfigWithVueTs,
+  vueTsConfigs,
+} from '@vue/eslint-config-typescript';
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 
-export default tseslint.config(
+export default defineConfigWithVueTs(
   // ignores
   {
-    ignores: ['node_modules', 'build', 'coverage', 'eslint.config.mjs'],
+    ignores: ['node_modules', 'build', 'coverage'],
   },
 
   // base rules
   eslint.configs.recommended,
-  tseslint.configs.strictTypeChecked,
-  tseslint.configs.stylisticTypeChecked,
 
   // Typescript config
   {
@@ -67,28 +67,19 @@ export default tseslint.config(
   },
 
   // Vue components rules
+  ...pluginVue.configs['flat/recommended-error'],
   {
-    ...pluginVue,
-    files: ['**/*.vue'],
-    extends: pluginVue.configs['flat/recommended-error'],
     languageOptions: {
       sourceType: 'module',
-      globals: globals.browser,
-      parserOptions: {
-        projectService: true,
-        tsconfigRootDir: import.meta.dirname,
+      globals: {
+        ...globals.browser,
       },
     },
     rules: {
-      /* */
+      'vue/multi-word-component-names': 'off',
     },
   },
-
-  // JS-only rules
-  {
-    files: ['**/*.js'],
-    extends: [tseslint.configs.disableTypeChecked],
-  },
+  vueTsConfigs.strictTypeChecked,
 
   // Prettier
   eslintPluginPrettierRecommended,

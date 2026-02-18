@@ -9,7 +9,7 @@
 
 <template>
   <Box class="DataBox">
-    <div class="DataBox-header" v-if="props.label">{{ props.label }}:</div>
+    <div v-if="props.label" class="DataBox-header">{{ props.label }}:</div>
 
     <Grid
       class="DataBox-body"

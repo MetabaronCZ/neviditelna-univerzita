@@ -2,6 +2,7 @@
   import { computed, onMounted, ref } from 'vue';
   import { useTranslation } from 'i18next-vue';
 
+  import { Logger } from 'modules/logger';
   import { router } from 'modules/router';
   import { useGetDomainDetail } from 'modules/api';
   import {
@@ -38,7 +39,7 @@
       params.append(viewModeParam, 'verbose');
     }
     const query = params.toString();
-    router.push(query ? `?${params.toString()}` : '');
+    router.push(query ? `?${params.toString()}` : '').catch(Logger.error);
   };
 
   const domainTitle = computed(() => data.value?.fqdn ?? '');
@@ -51,9 +52,9 @@
 <template>
   <Page :title="domainTitle">
     <Loader v-if="isLoading" />
-    <ErrorBox :text="t('error.fetch')" v-else-if="isError || !data" />
+    <ErrorBox v-else-if="isError || !data" :text="t('error.fetch')" />
 
-    <Grid direction="vertical" v-else>
+    <Grid v-else direction="vertical">
       <Heading tag="h2" size="larger">{{ data.fqdn }}</Heading>
 
       <FormField :label="t('domainDetail.verboseView')" for="verbose-view">

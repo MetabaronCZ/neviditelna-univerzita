@@ -35,9 +35,9 @@
     <nav>
       <ul class="MainMenu-list">
         <li
-          class="MainMenu-list-item"
           v-for="{ id, title, url } in menuItems"
           :key="id"
+          class="MainMenu-list-item"
         >
           <a
             :class="{

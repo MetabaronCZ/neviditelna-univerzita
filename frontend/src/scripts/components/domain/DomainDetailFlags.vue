@@ -41,11 +41,12 @@
 
 <template>
   <DataBox :label="t('domainDetail.sections.flags')">
-    <DataBoxGroup v-for="group in stateFlagGroups">
+    <DataBoxGroup v-for="(group, g) in stateFlagGroups" :key="g">
       <StateFlag
+        v-for="(item, i) in group"
+        :key="i"
         :title="item.description"
         :active="item.active"
-        v-for="item in group"
       />
     </DataBoxGroup>
   </DataBox>

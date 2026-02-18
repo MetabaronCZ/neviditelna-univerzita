@@ -54,13 +54,14 @@
       />
 
       <DataBox
-        :label="t('domainDetail.sections.contacts')"
         v-if="!props.verbose"
+        :label="t('domainDetail.sections.contacts')"
       >
         <DataBoxGroup>
           <DataBoxItem
-            :label="contact.name"
             v-for="contact in props.data.administrative_contacts"
+            :key="contact.handle"
+            :label="contact.name"
           >
             <Link :href="paths.CONTACT(contact.handle)">
               {{ contact.handle }}
@@ -71,9 +72,10 @@
 
       <template v-if="props.verbose">
         <DomainDetailContact
+          v-for="contact in props.data.administrative_contacts"
+          :key="contact.handle"
           :label="t('domainDetail.sections.contact')"
           :data="contact"
-          v-for="contact in props.data.administrative_contacts"
         />
       </template>
 
@@ -92,7 +94,7 @@
           </DataBoxItem>
 
           <DataBoxItem :label="t('domainDetail.nsSet.dns')">
-            <div v-for="dns in props.data.nsset.dns">
+            <div v-for="dns in props.data.nsset.dns" :key="dns.name">
               {{ dns.name }} ({{ dns.ip_address }})
             </div>
           </DataBoxItem>
@@ -115,8 +117,9 @@
 
           <DataBoxItem :label="t('domainDetail.keySet.dnsKeys')">
             <TextOverflow
-              :title="key"
               v-for="key in props.data.keyset.dns_keys"
+              :key="key"
+              :title="key"
             >
               {{ key }}
             </TextOverflow>

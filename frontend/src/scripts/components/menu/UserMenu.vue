@@ -4,6 +4,8 @@
 
   import { paths } from 'modules/paths';
   import { router } from 'modules/router';
+  import { Logger } from 'modules/logger';
+
   import Box from 'components/common/Box.vue';
   import Ico from 'components/common/Ico.vue';
   import ButtonRaw from 'components/buttons/ButtonRaw.vue';
@@ -19,7 +21,7 @@
     // ...
 
     // goto login page
-    router.push(paths.LOGIN);
+    router.push(paths.LOGIN).catch(Logger.error);
   };
 </script>
 
