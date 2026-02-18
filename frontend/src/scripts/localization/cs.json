@@ -16,6 +16,43 @@
       "admin": "admin"
     }
   },
+  "domainDetail": {
+    "verboseView": "Verbose view",
+    "sections": {
+      "events": "Events",
+      "flags": "State flags",
+      "owner": "Owner",
+      "contact": "Administrative contact",
+      "contacts": "Administrative contacts",
+      "nsset": "NSSet",
+      "keyset": "KeySet"
+    },
+    "authInfo": "AuthInfo",
+    "expirationDate": "Expirates at",
+    "showSecret": "Show",
+    "contact": {
+      "handle": "Handle",
+      "organization": "Organization",
+      "name": "Name"
+    },
+    "events": {
+      "registrar": "Registrar",
+      "registered": "Create date",
+      "updated": "Update date",
+      "transferred": "Transfer date",
+      "unregistered": "Delete date"
+    },
+    "nsSet": {
+      "handle": "Handle",
+      "registrar": "Registrar",
+      "dns": "DNS"
+    },
+    "keySet": {
+      "handle": "Handle",
+      "registrar": "Registrar",
+      "dnsKeys": "DNS keys"
+    }
+  },
   "error": {
     "fetch": "Při načítání obsahu stránky došlo k chybě!"
   },

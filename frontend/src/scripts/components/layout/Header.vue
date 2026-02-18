@@ -25,9 +25,9 @@
     </div>
 
     <h1 class="Header-logo">
-      <Link class="Header-logo-link" :href="paths.HOME">{{
-        t('app.name')
-      }}</Link>
+      <Link class="Header-logo-link" :href="paths.HOME">
+        {{ t('app.name') }}
+      </Link>
     </h1>
 
     <div class="Header-filler" />
@@ -46,6 +46,7 @@
   .Header {
     position: sticky;
     top: 0;
+    z-index: v.$z-index-header;
     display: flex;
     flex-direction: row;
     gap: v.toVU(4);
@@ -53,7 +54,7 @@
     padding: 0 v.toVU(5) 0 v.toVU(3);
     align-items: center;
     background: color.$secondary;
-    box-shadow: v.$shadow-wide;
+    box-shadow: v.$shadow-large;
 
     &-handle {
       color: color.$surface;
@@ -64,8 +65,11 @@
         @include text.larger;
         display: block;
         color: color.$surface;
-        text-decoration: none;
         font-weight: 400;
+
+        &:hover {
+          text-decoration: none;
+        }
       }
     }
 

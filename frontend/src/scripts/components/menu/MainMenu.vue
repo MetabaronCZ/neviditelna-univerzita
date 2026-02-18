@@ -2,8 +2,8 @@
   import { useTranslation } from 'i18next-vue';
 
   import { paths } from 'modules/paths';
-  import { IcoId } from 'components/common/ico-data';
   import Ico from 'components/common/Ico.vue';
+  import { IcoId } from 'components/common/ico-data';
 
   const { t } = useTranslation();
 
@@ -47,7 +47,7 @@
             :href="url"
           >
             <Ico class="MainMenu-link-ico" ico="globe" size="largest" />
-            {{ title }}
+            <span class="MainMenu-link-text"> {{ title }}</span>
           </a>
         </li>
       </ul>
@@ -62,12 +62,12 @@
 
   .MainMenu {
     flex: 1;
-    width: v.$main-menu-width;
     border-right: v.$border-grey;
     background: color.$surface;
 
     &-header {
       @include text.small;
+      display: none;
       padding: v.toVU(2) v.toVU(2.5);
       color: color.$grey-dark;
       font-weight: 700;
@@ -88,7 +88,7 @@
       flex-direction: row;
       align-items: center;
       gap: v.toVU(2);
-      padding: 0 v.toVU(2.5);
+      padding: 0 v.toVU(1.5);
       height: v.toVU(5);
       font-weight: 700;
       text-decoration: none;
@@ -97,12 +97,33 @@
         color: color.addAlpha(color.$base, 0.6);
       }
 
+      &-text {
+        display: none;
+      }
+
       &:focus {
         outline: v.$outline-default;
       }
 
       &.is-active {
         background: color.$active;
+      }
+    }
+
+    @media #{v.$breakpoint-md} {
+      width: v.$main-menu-width;
+
+      &-header {
+        display: block;
+      }
+
+      &-link {
+        padding-left: v.toVU(2.5);
+        padding-right: v.toVU(2.5);
+
+        &-text {
+          display: block;
+        }
       }
     }
   }

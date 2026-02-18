@@ -5,12 +5,12 @@
   import { paths } from 'modules/paths';
   import { router } from 'modules/router';
   import Box from 'components/common/Box.vue';
-  import ButtonRaw from 'components/buttons/ButtonRaw.vue';
   import Ico from 'components/common/Ico.vue';
+  import ButtonRaw from 'components/buttons/ButtonRaw.vue';
 
   const { t } = useTranslation();
 
-  defineProps<{
+  const props = defineProps<{
     readonly user: UserData;
   }>();
 
@@ -29,9 +29,10 @@
       <Ico class="UserMenu-header-ico" ico="user" size="largest" />
 
       <div>
-        <div class="UserMenu-header-name">{{ user.name }}</div>
+        <div class="UserMenu-header-name">{{ props.user.name }}</div>
+
         <div class="UserMenu-header-role">
-          {{ t(`user.role.${user.role}`) }}
+          {{ t(`user.role.${props.user.role}`) }}
         </div>
       </div>
     </div>
@@ -60,6 +61,7 @@
     right: 0;
     width: v.toVU(45);
     z-index: v.$z-index-dropdown;
+    box-shadow: v.$shadow-large;
 
     &-header {
       display: flex;
@@ -95,6 +97,7 @@
       }
 
       &-button {
+        @include text.base;
         display: flex;
         flex-direction: row;
         align-items: center;

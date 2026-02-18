@@ -57,6 +57,7 @@
       &-main {
         flex: 1;
         display: flex;
+        min-width: 0; // fix content overflow
         flex-direction: column;
       }
     }

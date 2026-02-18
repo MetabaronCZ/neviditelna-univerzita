@@ -7,7 +7,6 @@ $VU: 8px; // vertical unit
 }
 
 // fonts
-
 $font-default: 'Open Sans', Arial, sans-serif;
 
 $font-size-small: 12px;
@@ -26,17 +25,34 @@ $border-grey: 1px solid color.$grey;
 
 // outlines
 $outline-default: 1px dashed color.$base;
+$outline-secondary: 1px dashed color.$secondary;
 
 // radii
 $radius-default: 2px;
 
 // shadows
-$shadow-default: 0 4px 12px color.addAlpha(color.$base, 0.5);
-$shadow-wide: 0 0 12px color.addAlpha(color.$base, 0.65);
+$shadow-default: 0 2px 4px color.addAlpha(color.$base, 0.35);
+$shadow-large: 0 4px 8px color.addAlpha(color.$base, 0.35);
 
 // z-index
-$z-index-dropdown: 1000;
+$z-index-header: 1000;
+$z-index-dropdown: 10000;
 
 // dimensions
-$page-min-width: 320px;
+$page-min-width: 480px;
 $main-menu-width: toVU(30);
+
+// responsive breakpoints
+$breakpoint-sm: 'screen and (min-width: 576px)';
+$breakpoint-md: 'screen and (min-width: 768px)';
+$breakpoint-lg: 'screen and (min-width: 992px)';
+$breakpoint-xl: 'screen and (min-width: 1200px)';
+$breakpoint-xxl: 'screen and (min-width: 1400px)';
+
+$breakpoints: (
+  sm: $breakpoint-sm,
+  md: $breakpoint-md,
+  lg: $breakpoint-lg,
+  xl: $breakpoint-xl,
+  xxl: $breakpoint-xxl,
+);

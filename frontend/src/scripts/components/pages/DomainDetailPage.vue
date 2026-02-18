@@ -1,30 +1,70 @@
 <script setup lang="ts">
-  import { ref } from 'vue';
+  import { computed, onMounted, ref } from 'vue';
+  import { useTranslation } from 'i18next-vue';
+
+  import { router } from 'modules/router';
+  import { useGetDomainDetail } from 'modules/api';
+  import {
+    viewModeParam,
+    DomainDetailViewMode,
+    getDomainDetailViewMode,
+  } from 'modules/domain';
+
   import Page from 'components/Page.vue';
-  const title = ref('AAA');
+  import Grid from 'components/common/Grid.vue';
+  import Switch from 'components/forms/Switch.vue';
+  import Loader from 'components/common/Loader.vue';
+  import Heading from 'components/common/Heading.vue';
+  import ErrorBox from 'components/common/ErrorBox.vue';
+  import FormField from 'components/forms/FormField.vue';
+  import DomainDetail from 'components/domain/DomainDetail.vue';
+
+  // mock domain detail ID
+  const domainId = 'TEST';
+
+  const { t } = useTranslation();
+  const viewMode = ref<DomainDetailViewMode>('default');
+  const { data, isLoading, isError } = useGetDomainDetail(domainId);
+
+  const toggleVerboseView = (): void => {
+    const mode = getDomainDetailViewMode();
+    const params = new URLSearchParams(location.search);
+
+    if ('verbose' === mode) {
+      viewMode.value = 'default';
+      params.delete(viewModeParam);
+    } else {
+      viewMode.value = 'verbose';
+      params.append(viewModeParam, 'verbose');
+    }
+    const query = params.toString();
+    router.push(query ? `?${params.toString()}` : '');
+  };
+
+  const domainTitle = computed(() => data.value?.fqdn ?? '');
+
+  onMounted(() => {
+    viewMode.value = getDomainDetailViewMode();
+  });
 </script>
 
 <template>
-  <!--
-  const { data, isLoading, isError } = client.useTestQuery();
-  return (
-    <Page title={t('page.home')}>
-      {isLoading ? (
-        <Loader />
-      ) : isError ? (
-        <Paragraph>{t('error.fetch')}</Paragraph>
-      ) : (
-        <Paragraph>
-          ({data}) - Lorem ipsum dolor, sit amet consectetur adipisicing elit.
-          Earum dolorum sint nisi cupiditate dolores hic quibusdam veniam.
-          Laborum, sunt, nam sequi laudantium iure quaerat repudiandae
-          aspernatur consectetur dolor eius natus.
-        </Paragraph>
-      )}
-    </Page>
-  );
-  -->
-  <Page :title="title">
-    <p>DOMAIN DETAIL</p>
+  <Page :title="domainTitle">
+    <Loader v-if="isLoading" />
+    <ErrorBox :text="t('error.fetch')" v-else-if="isError || !data" />
+
+    <Grid direction="vertical" v-else>
+      <Heading tag="h2" size="larger">{{ data.fqdn }}</Heading>
+
+      <FormField :label="t('domainDetail.verboseView')" for="verbose-view">
+        <Switch
+          id="verbose-view"
+          :on="'verbose' === viewMode"
+          @change="toggleVerboseView"
+        />
+      </FormField>
+
+      <DomainDetail :data="data" :verbose="'verbose' === viewMode" />
+    </Grid>
   </Page>
 </template>

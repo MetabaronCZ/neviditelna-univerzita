@@ -14,9 +14,9 @@
 <template>
   <button
     class="ButtonRaw"
-    :type="$props.type ?? 'button'"
-    :title="$props.title"
-    :disabled="$props.disabled"
+    :type="props.type ?? 'button'"
+    :title="props.title"
+    :disabled="props.disabled"
     @click="onClick"
   >
     <slot />

@@ -1,3 +1,4 @@
+@use 'styles/variables' as v;
 $pathFonts: '/fonts';
 
 // CSS reset
@@ -42,4 +43,9 @@ em {
     url('#{$pathFonts}/OpenSans-Bold.woff') format('woff');
   font-weight: 700;
   font-style: normal;
+}
+
+:root {
+  // pass vertical unit as CSS variable
+  --VU: #{v.$VU};
 }

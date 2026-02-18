@@ -1,11 +1,15 @@
 import { FontAwesomeIconProps } from '@fortawesome/vue-fontawesome';
 import {
+  faEye,
   faBars,
-  faCircleNotch,
+  faCheck,
+  faXmark,
+  faEyeSlash,
   faCircleUser,
+  faCircleNotch,
   IconDefinition,
-  faArrowRightFromBracket,
   faEarthAmericas,
+  faArrowRightFromBracket,
 } from '@fortawesome/free-solid-svg-icons';
 
 export const icos = {
@@ -14,6 +18,10 @@ export const icos = {
   user: faCircleUser,
   logout: faArrowRightFromBracket,
   globe: faEarthAmericas,
+  cross: faXmark,
+  success: faCheck,
+  eye: faEye,
+  eyeSlash: faEyeSlash,
 } satisfies Record<string, IconDefinition>;
 
 export const icoSizes = {

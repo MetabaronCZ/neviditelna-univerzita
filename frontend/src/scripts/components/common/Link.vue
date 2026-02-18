@@ -1,12 +1,12 @@
 <script setup lang="ts">
-  defineProps<{
+  const props = defineProps<{
     readonly href: string;
     readonly external?: boolean;
   }>();
 </script>
 
 <template>
-  <a class="Link" :href="href" :target="external ? '_blank' : ''">
+  <a class="Link" :href="props.href" :target="props.external ? '_blank' : ''">
     <slot />
   </a>
 </template>
@@ -20,10 +20,10 @@
     font-size: inherit;
     line-height: inherit;
     color: color.$secondary;
-    text-decoration: underline;
+    text-decoration: none;
 
     &:hover {
-      text-decoration: none;
+      text-decoration: underline;
     }
 
     &:focus {
