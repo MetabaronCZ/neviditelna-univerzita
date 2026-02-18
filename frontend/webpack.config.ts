@@ -111,9 +111,6 @@ const config = (env: Args, argv: Args): Configuration => {
     ],
     resolve: {
       extensions: ['.vue', '.ts', '.js'],
-      alias: {
-        vue: 'vue/dist/vue.esm-bundler.js',
-      },
       modules: [path.resolve(pathSrc), path.resolve(pathModules)],
     },
     optimization: {
