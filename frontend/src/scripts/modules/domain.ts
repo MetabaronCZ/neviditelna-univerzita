@@ -1,4 +1,5 @@
 import { format } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import { domainDetailSchema } from '@project/api-types';
 
 import { createDataParser } from 'modules/parse';
@@ -22,7 +23,8 @@ export const getDomainDetailViewMode = (): DomainDetailViewMode => {
 // date formatter
 export const formatDate = (value: string): string => {
   try {
-    return format(value, 'dd. MM. yyyy hh:mm:ss');
+    const zonedDate = toZonedTime(value, 'UTC');
+    return format(zonedDate, 'dd. MM. yyyy HH:mm:ss');
   } catch (error) {
     return '';
   }

@@ -3,7 +3,7 @@ import type { Config } from 'jest';
 const config: Config = {
   preset: 'ts-jest',
   testEnvironment: 'jsdom',
-  testMatch: ['**/*.test.{vue,ts}'],
+  testMatch: ['**/*.test.ts'],
   modulePaths: ['./src/scripts'],
   moduleFileExtensions: ['js', 'ts', 'json', 'vue'],
   clearMocks: true,
