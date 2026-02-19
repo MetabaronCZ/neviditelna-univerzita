@@ -18,4 +18,5 @@ export const i18n = i18next.init({
     useSuspense: false,
   },
   debug: ENV.isDevMode(),
+  showSupportNotice: false,
 });
